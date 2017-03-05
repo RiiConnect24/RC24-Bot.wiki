@@ -17,3 +17,18 @@ As of [f74ee60](https://github.com/Seriell/RC24-Bot/blob/f74ee601fd2089cae865fe7
 The reason it has `Config.debug` was so that we could easily switch between running locally and on "production".
 
 Inside, Morpher sets up an event listener for every message and checks the channel. If the channel equals the original channel, an embed is created, like so:
+
+![Morpher announcement example](https://github.com/Seriell/RC24-Bot/wiki/morpher-example.png)
+
+The format for the embed is to have the user sending the method as the author of said embed. Since at RC24 we use Morpher to show announcements, the title is New announcement! and the body is the text. Just in case it takes a while to send, we also include a timestamp of when the original announcement was sent. After this embed is sent, we store in morpher.yml the id of the original message and the embed sent.
+
+Upon editing, we update the embed sent with the new text and the edited timestamp. We then edit the mirrored message with the embedded message.
+
+Upon deletion, we just delete the embed.
+
+Of course, if there's a message sent that wasn't logged in morpher.yml, we send an error. Due to this, all messages must be synced before hand. Ignore all 400 errors. Here's what to do:
+
+```
+eval Morpher.setup_channels(event)
+eval Morpher.sync_announcements
+```
