@@ -39,3 +39,16 @@ module SerieBot
 end
 ```
 
+I feel like these comments are explained fairly thoroughly, but I'll go through each anyway.
+
+* `token`: This is your bot's account token. Grab one from https://discordapp.com/developers/applications/me/. You'll need to create a Bot User.
+* `appid` is your bot's App ID. This is also called your Client ID.
+* `prefix` is what your bot will use to respond to commands. For example, the default is `!` so you'd run commands like `!command`.
+* `playing`: Also known as the game, this is what your bot will be playing as its status.
+* `invite_url`: If you have a custom website you'd rather your bot to say whenever a user runs `invite`, put this here. Otherwise, leave it nil and it'll output your bot's Discord oauth page.
+* `bot_owners`: This is the most important config option, as owners have complete control over the bot, and access to `eval`, `bash`, and `shutdown`. _**GRANT THIS WISELY!**_
+
+There are only 3 options here that Serie-Bot doesn't have right now: `debug`, `morhper_enabled`, and `ignore_ids`.
+* `debug`: This is more specifically for the `error` command, and uses a method of accessing the API that allows Wiimmfi to log error requests.
+* `morphered_enabled`: This command enables Morpher, which transfers all messages from a channel to another channel on another server. Currently all things are hardcoded, so you'll need to manually edit `morpher.rb` for other usage.
+* `ignore_ids`: ignores specific channel IDs from being loggged to the console.
