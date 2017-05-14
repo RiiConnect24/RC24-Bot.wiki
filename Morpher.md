@@ -1,6 +1,6 @@
 Morpher is actually quite simple, when you think about it. It monitors all messages on one server's channel and sends them using an embed over to another server's channel.
 
-As of [f74ee60](https://github.com/Seriell/RC24-Bot/blob/f74ee601fd2089cae865fe74ef456e21ef6ee0f4/modules/morpher.rb#L15-L23), the following can be found from lines 15 and 23:
+As of [f74ee60](https://github.com/RiiConnect24/RC24-Bot/blob/f74ee601fd2089cae865fe74ef456e21ef6ee0f4/modules/morpher.rb#L15-L23), the following can be found from lines 15 and 23:
 
 ```ruby
 @original_channel = if Config.debug
@@ -18,7 +18,7 @@ The reason it has `Config.debug` was so that we could easily switch between runn
 
 Inside, Morpher sets up an event listener for every message and checks the channel. If the channel equals the original channel, an embed is created, like so:
 
-![Morpher announcement example](https://github.com/Seriell/RC24-Bot/wiki/morpher-example.png)
+![Morpher announcement example](https://github.com/RiiConnect24/RC24-Bot/wiki/morpher-example.png)
 
 The format for the embed is to have the user sending the method as the author of said embed. Since at RC24 we use Morpher to show announcements, the title is New announcement! and the body is the text. Just in case it takes a while to send, we also include a timestamp of when the original announcement was sent. After this embed is sent, we store in morpher.yml the id of the original message and the embed sent.
 
